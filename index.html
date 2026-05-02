@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Trivia de Trajes Típicos de Venezuela</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f0f4f8; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+        button { background-color: #0033a0; color: white; border: none; padding: 10px 20px; margin: 10px; cursor: pointer; border-radius: 5px; font-size: 16px; }
+        button:hover { background-color: #ef3340; }
+        #mensaje { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🇻🇪 ¿Cuánto sabes de nuestros trajes?</h1>
+        <p id="pregunta"></p>
+        <div id="opciones"></div>
+        <div id="mensaje"></div>
+    </div>
+
+    <script>
+        const preguntas = [
+            { p: "Es el traje nacional por excelencia, usado en los Llanos:", o: ["Liqui Liqui", "Manta Guajira", "Traje de Madama"], c: 0 },
+            { p: "Traje colorido del estado Bolívar, famoso en el Carnaval de El Callao:", o: ["Liqui Liqui", "Traje de Madama", "Traje de Garandi"], c: 1 },
+            { p: "Vestimenta tradicional de las mujeres Wayúu en el Zulia:", o: ["Pata de cabra", "Manta Guajira", "Falda de San Juan"], c: 1 }
+        ];
+
+        let actual = 0;
+
+        function cargar() {
+            if (actual >= preguntas.length) {
+                document.body.innerHTML = "<h1>¡Excelente! Conoces nuestra identidad nacional. 🇻🇪</h1>";
+                return;
+            }
+            document.getElementById("pregunta").innerText = preguntas[actual].p;
+            let divOpciones = document.getElementById("opciones");
+            divOpciones.innerHTML = "";
+            preguntas[actual].o.forEach((opt, i) => {
+                let btn = document.createElement("button");
+                btn.innerText = opt;
+                btn.onclick = () => verificar(i);
+                divOpciones.appendChild(btn);
+            });
+        }
+
+        function verificar(i) {
+            let m = document.getElementById("mensaje");
+            if (i === preguntas[actual].c) {
+                m.innerText = "¡Correcto! ✨";
+                m.style.color = "green";
+                actual++;
+                setTimeout(() => { m.innerText = ""; cargar(); }, 1500);
+            } else {
+                m.innerText = "Inténtalo de nuevo ❌";
+                m.style.color = "red";
+            }
+        }
+        cargar();
+    </script>
+</body>
+</html>
